@@ -1,6 +1,5 @@
 let
   hostname = "larpix";
-  bootstrapHostname = "nixos";
 in
 { inputs, self, ... }:
 let
@@ -28,10 +27,7 @@ in
     };
   };
 
-  # nixos-rebuild selects the current machine hostname. Keep the installer's
-  # default name as an alias while the configured hostname is changing to larpix.
   flake.nixosConfigurations = {
     ${hostname} = configuration;
-    ${bootstrapHostname} = configuration;
   };
 }

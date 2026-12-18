@@ -1,5 +1,5 @@
 {
-  description = "NixOS configuration";
+  description = "larpix";
 
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";

@@ -35,10 +35,11 @@
         cursor_size = config.home.pointerCursor.size;
 
         trackpad_natural_scrolling = 1;
+        mouse_natural_scrolling = 1;
         trackpad_disable_while_typing = 0;
         tap_to_click = 0;
-        axis_scroll_factor = 0.15;
-        trackpad_scroll_factor = 0.15;
+        axis_scroll_factor = 0.75;
+        trackpad_scroll_factor = 0.75;
 
         tag_rule = map (id: "id:${toString id},layout_name:dwindle") (pkgs.lib.range 1 5);
 

@@ -17,18 +17,18 @@
         enable = true;
         package = macos27-cursor;
         name = "macOS27-GoldenGate";
-        size = 38;
+        size = 19;
         x11.enable = true;
       };
 
       xresources.properties = {
         "Xcursor.theme" = "macOS27-GoldenGate";
-        "Xcursor.size" = 38;
+        "Xcursor.size" = 19;
       };
 
       home.sessionVariables = {
         XCURSOR_THEME = "macOS27-GoldenGate";
-        XCURSOR_SIZE = "38";
+        XCURSOR_SIZE = "19";
       };
     };
 }

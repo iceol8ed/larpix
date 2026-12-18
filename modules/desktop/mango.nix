@@ -47,6 +47,7 @@
           "is_named_scratchpad:1,width:1280,height:800,app_id:foot-impala"
           "is_named_scratchpad:1,width:1280,height:800,app_id:foot-bluetui"
           "is_named_scratchpad:1,width:1280,height:800,app_id:foot-wiremix"
+          "is_floating:1,width:1280,height:800,app_id:foot-yazi"
         ];
 
         bind = [

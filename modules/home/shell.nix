@@ -1,27 +1,19 @@
 {
-  flake.modules.homeManager.shell = { hostName, lib, pkgs, ... }: {
-    home.packages = [ pkgs.rom ];
-
+  flake.modules.homeManager.shell = { hostName, lib, ... }: {
     programs.nushell = {
       enable = true;
       loadSessionVariables = true;
       settings.show_banner = false;
+      settings.status_line.signature = false;
+
+      shellAliases = {
+        nos = "sudo nixos-rebuild switch --flake '/etc/nixos#${hostName}'";
+        nuf = "sudo nix flake update --flake '/etc/nixos'";
+      };
 
       extraConfig = ''
         def nr [package: string, ...args: string] {
           ^nix run $"nixpkgs#($package)" ...$args
-        }
-
-        def nos [...args: string] {
-          ^bash -o pipefail -c '
-            flake="$1"
-            shift
-            sudo nixos-rebuild switch --flake "$flake" --log-format internal-json "$@" 2>&1 | rom --format plain
-          ' bash "/etc/nixos#${hostName}" ...$args
-        }
-
-        def nuf [...args: string] {
-          sudo ${pkgs.rom}/bin/rom --format plain flake update --flake "/etc/nixos" ...$args
         }
       '';
 
@@ -47,6 +39,12 @@
           exec mango
         }
       '';
+    };
+
+    programs.zoxide = {
+      enable = true;
+      enableNushellIntegration = true;
+      options = [ "--cmd" "cd" ];
     };
   };
 }

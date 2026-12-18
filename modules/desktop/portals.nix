@@ -18,7 +18,7 @@
       enable = true;
       package = inputs.xdp-termfilepickers.packages.${pkgs.stdenv.hostPlatform.system}.default;
       desktopEnvironments = [ "mango" ];
-      config.terminal_command = [ (pkgs.lib.getExe pkgs.foot) "-e" ];
+      config.terminal_command = [ (pkgs.lib.getExe pkgs.foot) "--app-id=foot-yazi" "-e" ];
     };
 
     systemd.user.services.xdg-desktop-portal-termfilepickers = {

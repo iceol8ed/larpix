@@ -1,6 +1,7 @@
 {
-  flake.modules.nixos.boot = {
+  flake.modules.nixos.boot = { pkgs, ... }: {
     boot = {
+      kernelPackages = pkgs.linuxPackages_latest;
       loader = {
         systemd-boot.enable = true;
         efi.canTouchEfiVariables = false;

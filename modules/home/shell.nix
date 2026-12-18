@@ -8,17 +8,18 @@
       environmentVariables = {
         PROMPT_COMMAND = lib.hm.nushell.mkNushellInline ''
           {||
-            let home = $nu.home-path
+            let home = $nu.home-dir
             let current = $env.PWD
             let path = if $current == $home {
               "~"
             } else {
-              $current | str replace --string $"($home)/" "~/"
+              $current | str replace $"($home)/" "~/"
             }
             "(" + $path + ")"
           }
         '';
         PROMPT_INDICATOR = " > ";
+        PROMPT_COMMAND_RIGHT = "";
       };
 
       shellAliases = {

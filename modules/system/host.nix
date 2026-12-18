@@ -1,7 +1,15 @@
 let
   hostname = "larpix";
+  bootstrapHostname = "nixos";
 in
 { inputs, self, ... }:
+let
+  configuration = inputs.nixpkgs.lib.nixosSystem {
+    modules = [
+      inputs.home-manager.nixosModules.home-manager
+    ] ++ builtins.attrValues self.modules.nixos;
+  };
+in
 {
   flake.modules.nixos.host = { lib, ... }: {
     options.host.name = lib.mkOption {
@@ -20,10 +28,10 @@ in
     };
   };
 
-  flake.nixosConfigurations.${hostname} = inputs.nixpkgs.lib.nixosSystem {
-    system = "x86_64-linux";
-    modules = [
-      inputs.home-manager.nixosModules.home-manager
-    ] ++ builtins.attrValues self.modules.nixos;
+  # nixos-rebuild selects the current machine hostname. Keep the installer's
+  # default name as an alias while the configured hostname is changing to larpix.
+  flake.nixosConfigurations = {
+    ${hostname} = configuration;
+    ${bootstrapHostname} = configuration;
   };
 }

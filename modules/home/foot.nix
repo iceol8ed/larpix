@@ -16,11 +16,11 @@ in
     programs.foot = {
       enable = true;
       settings.main.font = "JetBrainsMono Nerd Font:size=11";
-      settings.colors = ansiColors // {
+      settings."colors-dark" = ansiColors // {
         background = hex palette.vanta;
         foreground = hex palette.fog;
+        alpha = 0.88;
       };
-      settings."colors-dark".alpha = 0.88;
       settings."colors-light".alpha = 0.88;
     };
   };

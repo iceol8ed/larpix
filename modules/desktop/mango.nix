@@ -23,11 +23,11 @@
       '';
 
       settings = {
-        gappih = 0;
-        gappiv = 0;
-        gappoh = 0;
-        gappov = 0;
-        borderpx = 0;
+        gap_inner_horizontal = 0;
+        gap_inner_vertical = 0;
+        gap_outer_horizontal = 0;
+        gap_outer_vertical = 0;
+        border_px = 0;
         animations = 0;
         layer_animations = 0;
 
@@ -35,17 +35,17 @@
         cursor_size = config.home.pointerCursor.size;
 
         trackpad_natural_scrolling = 1;
-        disable_while_typing = 0;
+        trackpad_disable_while_typing = 0;
         tap_to_click = 0;
         axis_scroll_factor = 0.15;
         trackpad_scroll_factor = 0.15;
 
-        tagrule = map (id: "id:${toString id},layout_name:dwindle") (pkgs.lib.range 1 5);
+        tag_rule = map (id: "id:${toString id},layout_name:dwindle") (pkgs.lib.range 1 5);
 
-        windowrule = [
-          "isnamedscratchpad:1,width:1280,height:800,appid:foot-impala"
-          "isnamedscratchpad:1,width:1280,height:800,appid:foot-bluetui"
-          "isnamedscratchpad:1,width:1280,height:800,appid:foot-wiremix"
+        window_rule = [
+          "is_named_scratchpad:1,width:1280,height:800,app_id:foot-impala"
+          "is_named_scratchpad:1,width:1280,height:800,app_id:foot-bluetui"
+          "is_named_scratchpad:1,width:1280,height:800,app_id:foot-wiremix"
         ];
 
         bind = [
@@ -57,8 +57,8 @@
           "SUPER,b,spawn,helium"
           "SUPER+SHIFT,a,spawn,foot -e opencode"
 
-          "SUPER,grave,spawn,menu-app"
-          "ALT,grave,spawn,menu-calc"
+          "SUPER,space,spawn,menu-app"
+          "ALT,space,spawn,menu-calc"
           "SUPER+SHIFT,v,spawn,menu-clip"
           "SUPER,p,spawn,screenshot-area"
           "SUPER+SHIFT,p,spawn,screenshot-full"

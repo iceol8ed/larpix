@@ -3,7 +3,6 @@
   flake.modules.homeManager.git = {
     programs.git = {
       enable = true;
-      extraConfig.credential."https://github.com".helper = "!gh auth git-credential";
     };
 
     programs.gh = {

@@ -16,7 +16,7 @@
 
     services.xdg-desktop-portal-termfilepickers = {
       enable = true;
-      package = inputs.xdp-termfilepickers.packages.${pkgs.system}.default;
+      package = inputs.xdp-termfilepickers.packages.${pkgs.stdenv.hostPlatform.system}.default;
       desktopEnvironments = [ "mango" ];
       config.terminal_command = [ (pkgs.lib.getExe pkgs.foot) "-e" ];
     };

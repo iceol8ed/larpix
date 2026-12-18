@@ -1,0 +1,164 @@
+attribute = "mist"
+keyword = { fg = "pure", modifiers = ["bold"] }
+"keyword.directive" = { fg = "mist", modifiers = ["italic"] }
+"keyword.operator" = "silver"
+"keyword.storage" = { fg = "silver", modifiers = ["bold"] }
+namespace = "fog"
+operator = "silver"
+punctuation = "silver"
+"punctuation.delimiter" = "gray"
+"punctuation.bracket" = "silver"
+"punctuation.special" = "pure"
+special = "pure"
+
+variable = "fog"
+"variable.parameter" = "mist"
+"variable.builtin" = { fg = "pure", modifiers = ["italic"] }
+"variable.other.member" = "fog"
+"variable.other.member.private" = "gray"
+
+type = "pure"
+"type.builtin" = { fg = "mist", modifiers = ["italic"] }
+constructor = "pure"
+function = "pure"
+"function.method" = "fog"
+"function.builtin" = { fg = "pure", modifiers = ["italic"] }
+"function.macro" = { fg = "pure", modifiers = ["bold"] }
+tag = "pure"
+
+comment = { fg = "ash", modifiers = ["italic"] }
+"comment.line.documentation" = { fg = "gray", modifiers = ["italic"] }
+"comment.block.documentation" = { fg = "gray", modifiers = ["italic"] }
+"comment.unused" = { fg = "dim", modifiers = ["italic"] }
+
+constant = "fog"
+"constant.builtin" = "pure"
+"constant.builtin.boolean" = "pure"
+"constant.character" = "fog"
+"constant.character.escape" = { fg = "pure", modifiers = ["bold"] }
+"constant.numeric" = "mist"
+"constant.numeric.integer" = "mist"
+"constant.numeric.float" = "mist"
+
+string = "mist"
+"string.regexp" = "fog"
+"string.special" = "fog"
+"string.special.path" = "fog"
+"string.special.url" = { fg = "fog", modifiers = ["underlined"] }
+"string.special.symbol" = "fog"
+label = "fog"
+tabstop = { bg = "graphite", modifiers = ["italic"] }
+
+"markup.heading" = { fg = "pure", modifiers = ["bold"] }
+"markup.heading.marker" = "gray"
+"markup.list" = "fog"
+"markup.list.checked" = { fg = "pure", modifiers = ["bold"] }
+"markup.list.unchecked" = "ash"
+"markup.bold" = { fg = "pure", modifiers = ["bold"] }
+"markup.italic" = { modifiers = ["italic"] }
+"markup.strikethrough" = { modifiers = ["crossed_out"] }
+"markup.link.url" = { fg = "fog", modifiers = ["underlined"] }
+"markup.link.text" = "mist"
+"markup.link.label" = "gray"
+"markup.quote" = { fg = "silver", modifiers = ["italic"] }
+"markup.raw" = "mist"
+"markup.raw.inline" = "mist"
+"markup.raw.block" = "mist"
+
+"diff.plus" = { fg = "pure", modifiers = ["bold"] }
+"diff.plus.gutter" = "pure"
+"diff.minus" = "gray"
+"diff.minus.gutter" = "ash"
+"diff.delta" = { fg = "mist", modifiers = ["italic"] }
+"diff.delta.gutter" = "silver"
+"diff.delta.moved" = "fog"
+"diff.delta.conflict" = { fg = "pure", modifiers = ["bold", "underlined"] }
+
+"ui.background" = { bg = "vanta" }
+"ui.background.separator" = { fg = "smoke" }
+"ui.cursor" = { fg = "vanta", bg = "fog" }
+"ui.cursor.primary" = { fg = "vanta", bg = "pure" }
+"ui.cursor.normal" = { fg = "vanta", bg = "fog" }
+"ui.cursor.primary.normal" = { fg = "vanta", bg = "pure" }
+"ui.cursor.insert" = { fg = "vanta", bg = "pure" }
+"ui.cursor.primary.insert" = { fg = "vanta", bg = "pure" }
+"ui.cursor.select" = { fg = "vanta", bg = "mist" }
+"ui.cursor.primary.select" = { fg = "vanta", bg = "fog" }
+"ui.cursor.match" = { fg = "vanta", bg = "gray", modifiers = ["bold"] }
+"ui.cursorline.primary" = { bg = "#0c0c0c" }
+"ui.cursorline.secondary" = { bg = "#090909" }
+"ui.cursorcolumn.primary" = { bg = "#0c0c0c" }
+"ui.cursorcolumn.secondary" = { bg = "#090909" }
+"ui.linenr" = { fg = "dim", bg = "vanta" }
+"ui.linenr.selected" = { fg = "fog", bg = "vanta", modifiers = ["bold"] }
+"ui.gutter" = { bg = "vanta" }
+"ui.gutter.selected" = { bg = "#0c0c0c" }
+"ui.statusline" = { fg = "mist", bg = "coal" }
+"ui.statusline.inactive" = { fg = "ash", bg = "ink" }
+"ui.statusline.normal" = { fg = "pure", bg = "shadow", modifiers = ["bold"] }
+"ui.statusline.insert" = { fg = "vanta", bg = "pure", modifiers = ["bold"] }
+"ui.statusline.select" = { fg = "vanta", bg = "mist", modifiers = ["bold"] }
+"ui.statusline.separator" = { fg = "shadow" }
+"ui.bufferline" = { fg = "ash", bg = "ink" }
+"ui.bufferline.active" = { fg = "pure", bg = "vanta", modifiers = ["bold"] }
+"ui.bufferline.background" = { bg = "ink" }
+"ui.popup" = { fg = "fog", bg = "coal" }
+"ui.popup.info" = { fg = "fog", bg = "coal" }
+"ui.picker.header" = { fg = "gray", modifiers = ["bold"] }
+"ui.picker.header.column" = { fg = "gray", modifiers = ["bold"] }
+"ui.picker.header.column.active" = { fg = "pure", modifiers = ["bold", "underlined"] }
+"ui.window" = { fg = "shadow" }
+"ui.help" = { fg = "fog", bg = "coal" }
+"ui.text" = { fg = "fog" }
+"ui.text.focus" = { fg = "pure", modifiers = ["bold"] }
+"ui.text.inactive" = { fg = "ash" }
+"ui.text.info" = { fg = "pure" }
+"ui.text.directory" = { fg = "pure", modifiers = ["bold"] }
+"ui.virtual" = { fg = "faint" }
+"ui.virtual.ruler" = { bg = "#0c0c0c" }
+"ui.virtual.whitespace" = { fg = "shadow" }
+"ui.virtual.indent-guide" = { fg = "smoke" }
+"ui.virtual.inlay-hint" = { fg = "ash", modifiers = ["italic"] }
+"ui.virtual.inlay-hint.parameter" = { fg = "gray", modifiers = ["italic"] }
+"ui.virtual.inlay-hint.type" = { fg = "gray", modifiers = ["italic"] }
+"ui.virtual.wrap" = { fg = "faint" }
+"ui.virtual.jump-label" = { fg = "vanta", bg = "pure", modifiers = ["bold"] }
+"ui.menu" = { fg = "fog", bg = "coal" }
+"ui.menu.selected" = { fg = "vanta", bg = "mist", modifiers = ["bold"] }
+"ui.menu.scroll" = { fg = "gray", bg = "smoke" }
+"ui.selection" = { bg = "#2b2b2b" }
+"ui.selection.primary" = { bg = "#333333" }
+"ui.highlight" = { bg = "graphite" }
+"ui.highlight.frameline" = { bg = "#1f1f1f" }
+"ui.debug" = { fg = "faint" }
+"ui.debug.breakpoint" = { fg = "pure", modifiers = ["bold"] }
+"ui.debug.active" = { bg = "graphite" }
+
+diagnostic = { underline = { color = "gray", style = "curl" } }
+"diagnostic.hint" = { underline = { color = "dim", style = "dotted" } }
+"diagnostic.info" = { underline = { color = "gray", style = "dashed" } }
+"diagnostic.warning" = { underline = { color = "silver", style = "curl" } }
+"diagnostic.error" = { underline = { color = "pure", style = "double_line" } }
+"diagnostic.unnecessary" = { modifiers = ["dim"] }
+"diagnostic.deprecated" = { modifiers = ["crossed_out"] }
+warning = { fg = "silver", modifiers = ["bold"] }
+error = { fg = "pure", modifiers = ["bold"] }
+info = "gray"
+hint = "ash"
+
+[palette]
+vanta = "#000000"
+ink = "#0a0a0a"
+coal = "#101010"
+graphite = "#1a1a1a"
+smoke = "#262626"
+shadow = "#333333"
+faint = "#4a4a4a"
+dim = "#666666"
+ash = "#808080"
+gray = "#999999"
+silver = "#b3b3b3"
+mist = "#c9c9c9"
+fog = "#dedede"
+white = "#f2f2f2"
+pure = "#ffffff"

@@ -1,9 +1,5 @@
 {
-  flake.modules.nixos.gaming = {
-    programs.steam.enable = true;
-  };
-
-  flake.modules.homeManager.gaming = { pkgs, ... }: {
+  flake.modules.homeManager.umu-launcher = { pkgs, ... }: {
     home.packages = [ pkgs.umu-launcher ];
 
     home.sessionVariables = {

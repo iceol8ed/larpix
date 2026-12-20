@@ -8,12 +8,14 @@ My personal NixOS configuration for a single machine (`larpix`). Uses flakes, `f
 - `modules/system/` — NixOS modules (host, users, networking, boot, nix settings, etc.)
 - `modules/hardware/` — hardware-specific config (graphics, sound, bluetooth, power, ...)
 - `modules/desktop/` — desktop setup (mango, portals, clipboard, screenshots, cursor, menus)
-- `modules/home/` — Home Manager modules (shell, editor, browser, terminal, apps)
+- `modules/home/` — Home Manager modules (shell, editor, browser, terminal, apps, gaming)
 - `wallpapers/` — wallpapers
 
-## TODO
+Steam and Prism Launcher are configured in `modules/home/base.nix`, while UMU Launcher has its own module in `modules/home/umu-launcher.nix`.
 
-- [ ] Change `modules/home/gaming.nix` a bit and add Prism Launcher.
+## Future ideas
+
+- [ ] Maybe add `steam-tui` — a terminal UI client for `steamcmd`. It needs `steamcmd` initialized once (run `steamcmd +quit`, and possibly log in once) before it works; initialization could likely be automated in a Home Manager activation script.
 
 ## Usage
 

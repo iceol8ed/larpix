@@ -11,6 +11,8 @@
     };
 
     home.packages = with pkgs; [
+      steam
+      prismlauncher
       impala
       bluetui
       wiremix
@@ -24,8 +26,6 @@
       unzip
       microfetch
       btop
-
-      noto-fonts-cjk-sans
     ];
   };
 }

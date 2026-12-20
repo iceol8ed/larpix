@@ -36,7 +36,7 @@
         };
         Install.WantedBy = [ "mango-session.target" ];
         Service = {
-          ExecStart = "${pkgs.wl-clipboard}/bin/wl-paste --watch ${pkgs.cliphist}/bin/cliphist store";
+          ExecStart = "${pkgs.wl-clipboard}/bin/wl-paste --watch ${pkgs.cliphist}/bin/cliphist -max-items 10 store";
           Restart = "on-failure";
           RestartSec = 1;
         };

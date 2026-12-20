@@ -38,6 +38,9 @@
         mouse_natural_scrolling = 1;
         trackpad_disable_while_typing = 0;
         tap_to_click = 0;
+
+        xkb_rules_layout = "us,gr";
+        xkb_rules_options = "grp:toggle";
         axis_scroll_factor = 0.75;
         trackpad_scroll_factor = 0.75;
 
@@ -52,16 +55,16 @@
 
         bind = [
           "SUPER,q,killclient"
-          "SUPER,Escape,spawn,menu-power"
+          "SUPER,Escape,spawn,power-menu"
 
           "SUPER,Return,spawn,foot"
           "SUPER,f,spawn,foot -e yazi"
           "SUPER,b,spawn,helium"
           "SUPER+SHIFT,a,spawn,foot -e opencode"
 
-          "SUPER,space,spawn,menu-app"
-          "ALT,space,spawn,menu-calc"
-          "SUPER+SHIFT,v,spawn,menu-clip"
+          "SUPER,space,spawn,app-menu"
+          "ALT,space,spawn,calc-menu"
+          "SUPER+SHIFT,v,spawn,clip-menu"
           "SUPER,p,spawn,screenshot-area"
           "SUPER+SHIFT,p,spawn,screenshot-full"
 
@@ -72,7 +75,7 @@
           "SUPER,t,spawn,wtype -M ctrl -k t -m ctrl"
           "SUPER,a,spawn,wtype -M ctrl -k a -m ctrl"
 
-          "NONE,XF86PowerOff,spawn,menu-power"
+          "NONE,XF86PowerOff,spawn,power-menu"
 
           "NONE,XF86AudioPrev,spawn,playerctl previous"
           "NONE,XF86AudioPlay,spawn,playerctl play-pause"

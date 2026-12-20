@@ -3,6 +3,10 @@
   flake.modules.homeManager.git = {
     programs.git = {
       enable = true;
+      settings = {
+        user.name = "iceol8ed";
+        user.email = "t.leonidius@gmail.com";
+      };
     };
 
     programs.gh = {

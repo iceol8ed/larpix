@@ -1,17 +1,31 @@
 {
-  flake.modules.homeManager.shell = { hostName, lib, ... }: {
+  flake.modules.homeManager.shell = { hostName, lib, config, pkgs, ... }: {
     programs.nushell = {
       enable = true;
       loadSessionVariables = true;
       settings.show_banner = false;
       settings.status_line.signature = false;
+      settings.cursor_shape.emacs = "line";
 
       shellAliases = {
-        nos = "sudo nixos-rebuild switch --flake '/etc/nixos#${hostName}'";
         nuf = "sudo nix flake update --flake '/etc/nixos'";
+        sys = "sudo ${pkgs.rsync}/bin/rsync -a --delete --exclude='.git*' --exclude='AGENTS.md' --exclude='README.md' --exclude='flake.lock' ${config.home.homeDirectory}/larpix/ /etc/nixos/";
       };
 
       extraConfig = ''
+        def sy [] {
+          ^git -C ~/larpix add .
+          ^git -C ~/larpix commit -m "updates"
+          ^git -C ~/larpix push
+        }
+
+        def nos [] {
+          ^sudo nixos-rebuild switch --flake '/etc/nixos#${hostName}'
+          if (($env.MANGO_INSTANCE_SIGNATURE? | default "") != "") {
+            ^mmsg dispatch reload_config
+          }
+        }
+
         def nr [package: string, ...args: string] {
           ^nix run $"nixpkgs#($package)" ...$args
         }
@@ -27,7 +41,7 @@
             } else {
               $current | str replace $"($home)/" "~/"
             }
-            "(" + $path + ")"
+            $path
           }
         '';
         PROMPT_INDICATOR = " > ";

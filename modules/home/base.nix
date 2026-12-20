@@ -12,7 +12,7 @@
 
     home.packages = with pkgs; [
       steam
-      prismlauncher
+#      prismlauncher
       impala
       bluetui
       wiremix

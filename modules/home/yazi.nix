@@ -1,8 +1,23 @@
 {
-  flake.modules.homeManager.yazi = { pkgs, ... }: {
+  flake.modules.homeManager.yazi = { pkgs, ... }:
+  let
+    tokyo-black = pkgs.fetchFromGitHub {
+      owner = "azzamsa";
+      repo = "tokyo-black.yazi";
+      rev = "13c13602c8c24c531fb57a1ff4efb405c9dfc28d";
+      hash = "sha256-mMKv3shbdipwPKAa0kMI6u3ALD75J4UJ9vFt1Sz7y/w=";
+    };
+  in
+  {
     programs.yazi = {
       enable = true;
       enableNushellIntegration = true;
+
+      flavors.tokyo-black = tokyo-black;
+
+      theme.flavor = {
+        dark = "tokyo-black";
+      };
 
       settings = {
         mgr = {

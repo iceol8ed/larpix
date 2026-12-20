@@ -1,0 +1,279 @@
+{
+  "nffaoalbilbmmfgbnbgppjihopabppdk": {
+    "audioBoolean": true,
+    "controllerButtonSize": 14,
+    "controllerOpacity": 0.3,
+    "customCSS": "",
+    "exclusiveKeys": false,
+    "keyBindings": [
+      {
+        "action": "slower",
+        "code": "KeyA",
+        "displayKey": "a",
+        "key": 65,
+        "keyCode": 65,
+        "predefined": true,
+        "value": 0.1
+      },
+      {
+        "action": "faster",
+        "code": "KeyS",
+        "displayKey": "s",
+        "key": 83,
+        "keyCode": 83,
+        "predefined": true,
+        "value": 0.1
+      },
+      {
+        "action": "rewind",
+        "code": null,
+        "displayKey": null,
+        "key": null,
+        "keyCode": null,
+        "predefined": true,
+        "value": 10
+      },
+      {
+        "action": "advance",
+        "code": null,
+        "displayKey": null,
+        "key": null,
+        "keyCode": null,
+        "predefined": true,
+        "value": 10
+      },
+      {
+        "action": "reset",
+        "code": "KeyR",
+        "displayKey": "r",
+        "key": 82,
+        "keyCode": 82,
+        "predefined": true,
+        "value": 1
+      },
+      {
+        "action": "fast",
+        "code": "KeyG",
+        "displayKey": "g",
+        "key": 71,
+        "keyCode": 71,
+        "predefined": true,
+        "value": 2.5
+      },
+      {
+        "action": "display",
+        "code": null,
+        "displayKey": null,
+        "key": null,
+        "keyCode": null,
+        "predefined": true,
+        "value": 0
+      },
+      {
+        "action": "mark",
+        "code": null,
+        "displayKey": null,
+        "key": null,
+        "keyCode": null,
+        "predefined": true,
+        "value": 0
+      },
+      {
+        "action": "jump",
+        "code": null,
+        "displayKey": null,
+        "key": null,
+        "keyCode": null,
+        "predefined": true,
+        "value": 0
+      }
+    ],
+    "lastSpeed": 2.5,
+    "logLevel": 3,
+    "rememberSpeed": true,
+    "schemaVersion": 2,
+    "siteRules": [
+      {
+        "enabled": false,
+        "pattern": "imgur.com",
+        "speed": null
+      },
+      {
+        "enabled": false,
+        "pattern": "teams.microsoft.com",
+        "speed": null
+      },
+      {
+        "enabled": false,
+        "pattern": "meet.google.com",
+        "speed": null
+      }
+    ],
+    "startHidden": true
+  },
+  "mnjggcdmjocbbbhaepdhchncahnbgone": {
+    "allowScrollingToEdit": false,
+    "autoSkipOnMusicVideosUpdate": true,
+    "barTypes": {
+      "chapter": {
+        "color": "#ffd983",
+        "opacity": "0"
+      },
+      "exclusive_access": {
+        "color": "#008a5c",
+        "opacity": "0.7"
+      },
+      "filler": {
+        "color": "#7300FF",
+        "opacity": "0.9"
+      },
+      "hook": {
+        "color": "#395699",
+        "opacity": "0.8"
+      },
+      "interaction": {
+        "color": "#cc00ff",
+        "opacity": "0.7"
+      },
+      "intro": {
+        "color": "#00ffff",
+        "opacity": "0.7"
+      },
+      "music_offtopic": {
+        "color": "#ff9900",
+        "opacity": "0.7"
+      },
+      "outro": {
+        "color": "#0202ed",
+        "opacity": "0.7"
+      },
+      "poi_highlight": {
+        "color": "#ff1684",
+        "opacity": "0.7"
+      },
+      "preview": {
+        "color": "#008fd6",
+        "opacity": "0.7"
+      },
+      "preview-chooseACategory": {
+        "color": "#ffffff",
+        "opacity": "0.7"
+      },
+      "preview-filler": {
+        "color": "#2E0066",
+        "opacity": "0.7"
+      },
+      "preview-hook": {
+        "color": "#273963",
+        "opacity": "0.7"
+      },
+      "preview-interaction": {
+        "color": "#6c0087",
+        "opacity": "0.7"
+      },
+      "preview-intro": {
+        "color": "#008080",
+        "opacity": "0.7"
+      },
+      "preview-music_offtopic": {
+        "color": "#a6634a",
+        "opacity": "0.7"
+      },
+      "preview-outro": {
+        "color": "#000070",
+        "opacity": "0.7"
+      },
+      "preview-poi_highlight": {
+        "color": "#9b044c",
+        "opacity": "0.7"
+      },
+      "preview-preview": {
+        "color": "#005799",
+        "opacity": "0.7"
+      },
+      "preview-selfpromo": {
+        "color": "#bfbf35",
+        "opacity": "0.7"
+      },
+      "preview-sponsor": {
+        "color": "#007800",
+        "opacity": "0.7"
+      },
+      "selfpromo": {
+        "color": "#ffff00",
+        "opacity": "0.7"
+      },
+      "sponsor": {
+        "color": "#00d400",
+        "opacity": "0.7"
+      }
+    },
+    "categoryPillUpdate": true,
+    "categorySelections": [
+      {
+        "name": "sponsor",
+        "option": 2
+      },
+      {
+        "name": "exclusive_access",
+        "option": 0
+      },
+      {
+        "name": "selfpromo",
+        "option": 2
+      },
+      {
+        "name": "interaction",
+        "option": 2
+      },
+      {
+        "name": "intro",
+        "option": 2
+      },
+      {
+        "name": "outro",
+        "option": 2
+      }
+    ],
+    "changeChapterColor": true,
+    "chapterCategoryAdded": true,
+    "dontShowNotice": true,
+    "hideInfoButtonPlayerControls": true,
+    "hideSkipButtonPlayerControls": true,
+    "hideVideoPlayerControls": true,
+    "invidiousInstances": [
+      "www.youtubekids.com",
+      "inv.nadeko.net",
+      "inv.tux.pizza",
+      "invidious.adminforge.de",
+      "invidious.jing.rocks",
+      "invidious.nerdvpn.de",
+      "invidious.perennialte.ch",
+      "invidious.privacyredirect.com",
+      "invidious.reallyaweso.me",
+      "invidious.yourdevice.ch",
+      "iv.ggtyler.dev",
+      "iv.nboeck.de",
+      "yewtu.be"
+    ],
+    "isVip": false,
+    "permissions": {
+      "chapter": false,
+      "exclusive_access": true,
+      "filler": true,
+      "hook": true,
+      "interaction": true,
+      "intro": true,
+      "music_offtopic": true,
+      "outro": true,
+      "poi_highlight": true,
+      "preview": true,
+      "selfpromo": true,
+      "sponsor": true
+    },
+    "serverAddress": "https://sponsor.ajay.app",
+    "showCategoryGuidelines": false,
+    "showTimeWithSkips": false,
+    "showZoomToFillError2": false
+  }
+}

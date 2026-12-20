@@ -5,20 +5,15 @@
       enable = true;
       tui = lib.mkForce { };
       cli = {
-        theme = {
-          name = "stylix";
-          mode = "dark";
-        };
+        theme.name = "vercel";
         diffs.wrap = "word";
         session = {
-          sidebar = "auto";
+          sidebar = "hide";
           scrollbar = false;
           thinking = "hide";
         };
         animations = true;
         tabs = {
-          indicators = "numbers";
-          layout = "horizontal";
           mode = "off";
         };
       };

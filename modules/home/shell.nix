@@ -13,6 +13,9 @@
       };
 
       extraConfig = ''
+        use ${pkgs.nu_scripts}/share/nu_scripts/themes/nu-themes/horizon-terminal-dark.nu
+        $env.config.color_config = (horizon-terminal-dark)
+
         def sy [] {
           ^git -C ~/larpix add .
           ^git -C ~/larpix commit -m "updates"
@@ -58,7 +61,7 @@
     programs.zoxide = {
       enable = true;
       enableNushellIntegration = true;
-      options = [ "--cmd" "cd" ];
+      options = [ "--cmd" "d" ];
     };
   };
 }

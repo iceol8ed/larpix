@@ -1,5 +1,5 @@
 {
-  flake.modules.homeManager.menus = { config, lib, pkgs, ... }:
+  flake.modules.homeManager.menus = { pkgs, ... }:
     let
       toggle = ''
         if ${pkgs.procps}/bin/pgrep -x fuzzel >/dev/null 2>&1; then
@@ -79,7 +79,7 @@
         enable = true;
         settings = {
           main = {
-            font = lib.mkForce "${config.stylix.fonts.monospace.name}:size=${toString config.stylix.fonts.sizes.popups}";
+            font = "JetBrainsMono Nerd Font:size=13";
             dpi-aware = "no";
             prompt = "\"> \"";
             terminal = "foot -e";
@@ -90,8 +90,17 @@
             radius = 0;
           };
           colors = {
-            selection = lib.mkForce "${config.lib.stylix.colors.base01-hex}ff";
-            selection-text = lib.mkForce "${config.lib.stylix.colors.base06-hex}ff";
+            background = "000000ff";
+            border = "96cafdff";
+            counter = "eeeeeeff";
+            input = "d1d1d1ff";
+            match = "b5dcfeff";
+            placeholder = "989898ff";
+            prompt = "d1d1d1ff";
+            selection = "4e4e4eff";
+            selection-match = "b5dcfeff";
+            selection-text = "eeeeeeff";
+            text = "d1d1d1ff";
           };
         };
       };

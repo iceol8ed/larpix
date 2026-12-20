@@ -9,7 +9,6 @@ My personal NixOS configuration for a single machine (`larpix`). Uses flakes, `f
 - `modules/hardware/` — hardware-specific config (graphics, sound, bluetooth, power, ...)
 - `modules/desktop/` — desktop setup (mango, portals, clipboard, screenshots, cursor, menus)
 - `modules/home/` — Home Manager modules (shell, editor, browser, terminal, apps)
-- `modules/themes/` — Stylix palette (Builtin Pastel Dark, Base24)
 - `wallpapers/` — wallpapers
 
 ## TODO

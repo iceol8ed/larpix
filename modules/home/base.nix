@@ -23,6 +23,7 @@
       zip
       unzip
       microfetch
+      btop
 
       noto-fonts-cjk-sans
     ];

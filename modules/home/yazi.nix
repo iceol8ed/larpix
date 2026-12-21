@@ -25,7 +25,7 @@
           sort_by = "natural";
           sort_dir_first = true;
           linemode = "size";
-          ratio = [ 1 3 4 ];
+          ratio = [ 1 3 0 ];
         };
 
         preview = {

@@ -16,8 +16,6 @@ Steam and Prism Launcher are configured in `modules/home/base.nix`, while UMU La
 ## Future ideas
 
 - [ ] Maybe add `steam-tui` — a terminal UI client for `steamcmd`. It needs `steamcmd` initialized once (run `steamcmd +quit`, and possibly log in once) before it works; initialization could likely be automated in a Home Manager activation script.
-- [ ] Adjust Yazi settings such as the number of columns; if changing the Tokyo Black flavor, check whether its pinned Nix fetch hash needs updating.
-- [ ] Consider replacing the Python script used to apply declarative Helium settings with Nushell.
 
 ## Usage
 

@@ -110,12 +110,7 @@ in
     in
     {
       home.packages = [
-        (pkgs.helium.overrideAttrs (old: {
-          postFixup = (old.postFixup or "") + ''
-            wrapProgram "$out/bin/helium" \
-              --run '${apply}/bin/helium-apply-managed-settings || true'
-          '';
-        }))
+        pkgs.helium
       ];
 
       home.activation.heliumManagedSettings =

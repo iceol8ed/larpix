@@ -10,12 +10,6 @@
       initrd.compressor = "zstd";
       kernelParams = [ "amd_pstate=active" ];
       kernelModules = [ "kvm-amd" ];
-      kernel.sysctl = {
-        "vm.swappiness" = 180;
-        "vm.watermark_boost_factor" = 0;
-        "vm.watermark_scale_factor" = 75;
-        "vm.page-cluster" = 0;
-      };
     };
 
     systemd.services = {

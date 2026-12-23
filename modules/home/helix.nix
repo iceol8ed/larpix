@@ -3,7 +3,7 @@
     programs.helix = {
       enable = true;
       settings = {
-        theme = "base16_transparent";
+        theme = "tokyonight_transparent";
         editor = {
           line-number = "relative";
           cursor-shape = {
@@ -14,6 +14,11 @@
         };
       };
     };
+
+    xdg.configFile."helix/themes/tokyonight_transparent.toml".text = ''
+      inherits = "tokyonight"
+      "ui.background" = {}
+    '';
   };
 
   flake.modules.nixos.helix = { pkgs, ... }: {

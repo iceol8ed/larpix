@@ -28,6 +28,7 @@
         gap_outer_horizontal = 0;
         gap_outer_vertical = 0;
         border_px = 0;
+        drop_color = "0xFFFFFF22";
         animations = 0;
         layer_animations = 0;
 

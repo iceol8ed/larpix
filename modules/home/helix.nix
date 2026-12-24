@@ -18,6 +18,11 @@
     xdg.configFile."helix/themes/tokyonight_transparent.toml".text = ''
       inherits = "tokyonight"
       "ui.background" = {}
+      "ui.help" = {}
+      "ui.menu" = {}
+      "ui.popup" = {}
+      "ui.window" = {}
+      "ui.virtual.whitespace" = { fg = "none" }
     '';
   };
 

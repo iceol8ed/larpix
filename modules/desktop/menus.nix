@@ -63,11 +63,26 @@
         printf '%s' "$id" | ${pkgs.cliphist}/bin/cliphist decode | ${pkgs.wl-clipboard}/bin/wl-copy
       '';
 
+      displayOff = pkgs.writeShellScriptBin "display-off" ''
+        pid_file="$XDG_RUNTIME_DIR/display-off-swayidle.pid"
+        trap '${pkgs.coreutils}/bin/rm -f "$pid_file"' EXIT
+
+        resume_command="${pkgs.wlopm}/bin/wlopm --on '*'; ${pkgs.procps}/bin/pkill -TERM -F '$pid_file'"
+
+        ${pkgs.swayidle}/bin/swayidle -w \
+          timeout 1 "${pkgs.wlopm}/bin/wlopm --off '*'" \
+          resume "$resume_command" &
+        idle_pid=$!
+        printf '%s\n' "$idle_pid" > "$pid_file"
+        wait "$idle_pid" || true
+      '';
+
       powerMenu = pkgs.writeShellScriptBin "power-menu" ''
         ${toggle}
-        choice="$(printf '%s\n' Suspend Reboot Shutdown |
-          ${fuzzel} --dmenu --lines=3)"
+        choice="$(printf '%s\n' 'Display off' Suspend Reboot Shutdown |
+          ${fuzzel} --dmenu --lines=4)"
         case "$choice" in
+          'Display off') exec ${displayOff}/bin/display-off ;;
           Suspend) exec ${pkgs.systemd}/bin/systemctl suspend ;;
           Reboot) exec ${pkgs.systemd}/bin/systemctl reboot -i ;;
           Shutdown) exec ${pkgs.systemd}/bin/systemctl poweroff -i ;;
@@ -109,6 +124,7 @@
         appMenu
         calcMenu
         clipMenu
+        displayOff
         powerMenu
       ];
     };

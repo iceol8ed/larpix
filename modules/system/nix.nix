@@ -7,15 +7,12 @@
       settings = {
         experimental-features = [ "nix-command" "flakes" ];
         auto-optimise-store = true;
-        trusted-users = [ "root" "@wheel" ];
-        max-jobs = "auto";
-        fallback = false;
+        trusted-users = [ "@wheel" ];
       };
 
       gc = {
         automatic = true;
         dates = "weekly";
-        persistent = true;
         options = "--delete-older-than 14d";
       };
     };

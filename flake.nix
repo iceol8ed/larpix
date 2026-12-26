@@ -7,7 +7,11 @@
     };
     mango = {
       url = "github:mangowm/mango";
-      inputs.nixpkgs.follows = "nixpkgs";
+      inputs = {
+        nixpkgs.follows = "nixpkgs";
+        flake-parts.follows = "flake-parts";
+        scenefx.inputs.nixpkgs.follows = "nixpkgs";
+      };
     };
     helium = {
       url = "github:schembriaiden/helium-browser-nix-flake";
@@ -15,7 +19,11 @@
     };
     xdp-termfilepickers = {
       url = "github:Guekka/xdg-desktop-portal-termfilepickers";
-      inputs.nixpkgs.follows = "nixpkgs";
+      inputs = {
+        nixpkgs.follows = "nixpkgs";
+        flake-parts.follows = "flake-parts";
+        treefmt-nix.inputs.nixpkgs.follows = "nixpkgs";
+      };
     };
     flake-parts = {
       url = "github:hercules-ci/flake-parts";

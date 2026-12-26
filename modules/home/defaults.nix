@@ -11,6 +11,7 @@
       enable = true;
       defaultApplications = {
         "application/pdf" = [ "org.pwmt.zathura.desktop" ];
+        "application/x-pdf" = [ "org.pwmt.zathura.desktop" ];
 
         "text/html" = [ "helium.desktop" ];
         "application/xhtml+xml" = [ "helium.desktop" ];

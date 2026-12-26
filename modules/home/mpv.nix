@@ -1,7 +1,10 @@
 {
-  flake.modules.homeManager.mpv = {
+  flake.modules.homeManager.mpv = { pkgs, ... }: {
     programs.mpv = {
       enable = true;
+      package = pkgs.mpv.override {
+        yt-dlp = pkgs.yt-dlp.override { jsRuntime = pkgs.quickjs-ng; };
+      };
 
       config = {
         hwdec = "auto";

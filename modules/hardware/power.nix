@@ -1,7 +1,6 @@
 {
   flake.modules.nixos.power = { config, lib, ... }: {
     powerManagement = {
-      enable = true;
       cpuFreqGovernor = "performance";
     };
 
@@ -9,7 +8,6 @@
 
     zramSwap = {
       enable = true;
-      algorithm = "zstd";
       memoryPercent = 25;
       priority = 100;
     };

@@ -9,9 +9,6 @@
         support32Bit = true;
       };
       pulse.enable = true;
-      wireplumber.enable = true;
     };
-
-    services.pulseaudio.enable = false;
   };
 }

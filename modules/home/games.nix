@@ -77,6 +77,21 @@
 
       overridesJson = pkgs.writeText "game-overrides.json" (builtins.toJSON overrides);
 
+      commonInputs = with pkgs; [
+        coreutils
+        findutils
+        gnugrep
+        gnused
+        gawk
+        jq
+      ];
+
+      protonEnv = pkgs.writeText "game-proton-env.sh" ''
+        : "''${UMU_RUNTIME_DIR:=$HOME/.local/share/Steam/steamapps/common}"
+        : "''${PROTONPATH:=$HOME/.local/share/Steam/steamapps/common/Proton Hotfix/}"
+        export UMU_RUNTIME_DIR PROTONPATH
+      '';
+
       mkScript = name: runtimeInputs: text:
         pkgs.writeShellScriptBin name ''
           set -euo pipefail
@@ -93,16 +108,14 @@
           export WINEDLLOVERRIDES="winmm=n,b"
           export GAMEID=237970
           export WINEPREFIX="$HOME/.local/share/wineprefixes/balatro"
-          : "''${UMU_RUNTIME_DIR:=$HOME/.local/share/Steam/steamapps/common}"
-          : "''${PROTONPATH:=$HOME/.local/share/Steam/steamapps/common/Proton Hotfix/}"
-          export UMU_RUNTIME_DIR PROTONPATH
+          source ${protonEnv}
 
           mkdir -p "$HOME/.local/state/balatro-modding"
           cd "$dir" || exit 1
           exec umu-run "$dir/Balatro.exe" --disable-console >> "$HOME/.local/state/balatro-modding/launcher.log" 2>&1
         '';
 
-      gameLib = ''
+      gameLib = pkgs.writeText "game-lib.sh" ''
         overrides_json=${overridesJson}
 
         override() {
@@ -230,16 +243,9 @@
         }
       '';
 
-      gameLauncher = mkScript "game-launch" (with pkgs; [
-        umu-launcher
-        coreutils
-        findutils
-        gnugrep
-        gnused
-        gawk
-        jq
-      ]) ''
-          ${gameLib}
+      gameLauncher = mkScript "game-launch" ([ pkgs.umu-launcher ] ++ commonInputs) ''
+          source ${gameLib}
+          source ${protonEnv}
 
           dir="''${1:?usage: game-launch <game-dir>}"
           dir="''${dir%/}"
@@ -248,10 +254,6 @@
             exit 1
           fi
           name="$(basename "$dir")"
-
-          : "''${UMU_RUNTIME_DIR:=$HOME/.local/share/Steam/steamapps/common}"
-          : "''${PROTONPATH:=$HOME/.local/share/Steam/steamapps/common/Proton Hotfix/}"
-          export UMU_RUNTIME_DIR PROTONPATH
 
           custom_exec="$(override "$name" exec)"
           if [ -n "$custom_exec" ]; then
@@ -300,16 +302,8 @@
           exec umu-run "$exe"
         '';
 
-      gameShortcuts = mkScript "game-shortcuts" (with pkgs; [
-        coreutils
-        findutils
-        gnugrep
-        gnused
-        gawk
-        jq
-        desktop-file-utils
-      ]) ''
-          ${gameLib}
+      gameShortcuts = mkScript "game-shortcuts" (commonInputs ++ [ pkgs.desktop-file-utils ]) ''
+          source ${gameLib}
 
           games_dir="${gamesDir}"
           apps_dir="$HOME/.local/share/applications"

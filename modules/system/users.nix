@@ -1,6 +1,5 @@
 {
   flake.modules.nixos.users = { config, pkgs, ... }: {
-    programs.nushell.enable = true;
     environment.shells = [ pkgs.nushell ];
 
     users.users.${config.host.username} = {

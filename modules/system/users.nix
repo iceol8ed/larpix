@@ -5,7 +5,7 @@
 
     users.users.${config.host.username} = {
       isNormalUser = true;
-      extraGroups = [ "wheel" "video" ];
+      extraGroups = [ "wheel" "video" "input" ];
       shell = pkgs.nushell;
       initialHashedPassword = "$6$V7wQf3pL$WPwlh1QO7/1LskMMF3v8DDSFavfsGWEJh/WVUCtp5IxAHCl9Tq9RHwjXD5Y2eraVUIfnWHAGW3eWQLaGxApVU0";
       packages = with pkgs; [

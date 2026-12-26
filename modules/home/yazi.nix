@@ -1,11 +1,11 @@
 {
   flake.modules.homeManager.yazi = { pkgs, ... }:
   let
-    tokyo-black = pkgs.fetchFromGitHub {
-      owner = "azzamsa";
-      repo = "tokyo-black.yazi";
-      rev = "13c13602c8c24c531fb57a1ff4efb405c9dfc28d";
-      hash = "sha256-mMKv3shbdipwPKAa0kMI6u3ALD75J4UJ9vFt1Sz7y/w=";
+    tokyo-night = pkgs.fetchFromGitHub {
+      owner = "BennyOe";
+      repo = "tokyo-night.yazi";
+      rev = "8e6296f14daff24151c736ebd0b9b6cd89b02b03";
+      hash = "sha256-LArhRteD7OQRBguV1n13gb5jkl90sOxShkDzgEf3PA0=";
     };
   in
   {
@@ -13,19 +13,21 @@
       enable = true;
       enableNushellIntegration = true;
 
-      flavors.tokyo-black = tokyo-black;
+      flavors.tokyo-night = tokyo-night;
 
       theme.flavor = {
-        dark = "tokyo-black";
+        dark = "tokyo-night";
       };
 
       settings = {
+        confirm.quit = false;
+
         mgr = {
           show_hidden = false;
           sort_by = "natural";
           sort_dir_first = true;
           linemode = "size";
-          ratio = [ 1 3 0 ];
+          ratio = [ 1 3 4 ];
         };
 
         preview = {

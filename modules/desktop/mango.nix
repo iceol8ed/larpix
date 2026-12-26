@@ -61,6 +61,7 @@
           "SUPER,Return,spawn,foot"
           "SUPER,f,spawn,foot -e yazi"
           "SUPER,b,spawn,helium"
+          "SUPER+SHIFT,b,spawn,helium --incognito"
           "SUPER+SHIFT,a,spawn,foot -e opencode"
 
           "SUPER,space,spawn,app-menu"

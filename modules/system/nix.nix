@@ -1,6 +1,7 @@
 {
   flake.modules.nixos.nix = {
     nixpkgs.config.allowUnfree = true;
+    documentation.nixos.enable = false;
 
     nix = {
       settings = {

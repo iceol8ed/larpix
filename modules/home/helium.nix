@@ -71,6 +71,8 @@ let
     browser.enabled_labs_experiments = [
       "hide-crashed-bubble"
       "hide-tab-close-buttons"
+      "middle-click-autoscroll@1"
+      "overlay-scrollbars@2"
     ];
     helium.widevine_consent = true;
   };

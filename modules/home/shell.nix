@@ -32,6 +32,9 @@
         def nr [package: string, ...args: string] {
           ^nix run $"nixpkgs#($package)" ...$args
         }
+        def nrg [package: string, ...args: string] {
+          ^nix run $"github:($package)" ...$args
+        }
       '';
 
       environmentVariables = {
